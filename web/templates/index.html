@@ -3,79 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OnionChat is an interactive, educational demonstration of three-hop onion routing with AES-256-GCM and RSA-OAEP.">
-  <meta name="theme-color" content="#0b1020">
-  <title>OnionChat — Interactive Onion Routing</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b1020'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f6a94a' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%2338d0c0' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%239b8cff'/%3E%3C/svg%3E">
+  <meta name="description" content="OnionChat: an interactive onion routing lab with three relays, AES-256-GCM layers and browser-side end-to-end encryption.">
+  <meta name="theme-color" content="#080e13">
+  <title>OnionChat · Onion routing lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080e13'/%3E%3Ccircle cx='24' cy='32' r='12' fill='none' stroke='%235ad6b0' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%238090e6' stroke-width='4'/%3E%3Ccircle cx='40' cy='32' r='12' fill='none' stroke='%23a77ee6' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" href="/static/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/css/app.css">
   <script src="/static/js/app.js" defer></script>
   <script src="/static/js/onion-client.js" defer></script>
   <script src="/static/js/chat.js" defer></script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".55"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="m7.3 16 3.4-7.5M16.7 16l-3.4-7.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-link-off" viewBox="0 0 24 24"><path d="M9 15 6.5 17.5a3.5 3.5 0 0 1-5-5L4 10M15 9l2.5-2.5a3.5 3.5 0 0 1 5 5L20 14"/><path d="m3 3 18 18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="5" rx="1.5"/><rect x="4" y="10.5" width="16" height="5" rx="1.5"/><rect x="4" y="17" width="16" height="4" rx="1.5" opacity=".55"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6M10 20V9M15 20v-4M20 20V5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8M4 13a8 8 0 0 0 14.3 4.5L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2.5-8Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true"><span></span></span>
-      <div class="brand-text">
+    <div class="topbar-inner">
+      <a class="brand" href="#main" aria-label="OnionChat home">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="brand-name">OnionChat</span>
-        <span class="brand-tag">Three hops. Three keys. One private message.</span>
+      </a>
+
+      <nav class="tabs" role="tablist" aria-label="Demo sections">
+        <button type="button" class="tab is-active" role="tab" id="tab-circuit" data-tab="circuit"
+                aria-selected="true" aria-controls="panel-circuit">Circuit</button>
+        <button type="button" class="tab" role="tab" id="tab-lab" data-tab="lab"
+                aria-selected="false" aria-controls="panel-lab" tabindex="-1">Security lab</button>
+        <button type="button" class="tab" role="tab" id="tab-learn" data-tab="learn"
+                aria-selected="false" aria-controls="panel-learn" tabindex="-1">How it works</button>
+        <button type="button" class="tab" role="tab" id="tab-keys" data-tab="keys"
+                aria-selected="false" aria-controls="panel-keys" tabindex="-1">Keys &amp; logs</button>
+        <button type="button" class="tab" role="tab" id="tab-chat" data-tab="chat"
+                aria-selected="false" aria-controls="panel-chat" tabindex="-1">Chat</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="app-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Checking services…</span>
+        </span>
+        <button type="button" class="btn ghost small" id="tour-start" aria-label="Restart the guided tour">
+          Guided tour
+        </button>
       </div>
-    </div>
-    <div class="topbar-actions">
-      <span class="status-pill" id="app-status" role="status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="status-text">Checking services…</span>
-      </span>
-      <button type="button" class="btn ghost small" id="tour-start" aria-label="Restart the guided tour">
-        Guided tour
-      </button>
     </div>
   </header>
 
-  <nav class="tabs-wrap" aria-label="Demo sections">
-    <div class="tabs" role="tablist" aria-label="Demo sections">
-      <button type="button" class="tab is-active" role="tab" id="tab-circuit" data-tab="circuit"
-              aria-selected="true" aria-controls="panel-circuit">
-        <span class="tab-num" aria-hidden="true">01</span> Circuit
-      </button>
-      <button type="button" class="tab" role="tab" id="tab-lab" data-tab="lab"
-              aria-selected="false" aria-controls="panel-lab" tabindex="-1">
-        <span class="tab-num" aria-hidden="true">02</span> Security lab
-      </button>
-      <button type="button" class="tab" role="tab" id="tab-learn" data-tab="learn"
-              aria-selected="false" aria-controls="panel-learn" tabindex="-1">
-        <span class="tab-num" aria-hidden="true">03</span> How it works
-      </button>
-      <button type="button" class="tab" role="tab" id="tab-keys" data-tab="keys"
-              aria-selected="false" aria-controls="panel-keys" tabindex="-1">
-        <span class="tab-num" aria-hidden="true">04</span> Keys &amp; logs
-      </button>
-      <button type="button" class="tab" role="tab" id="tab-chat" data-tab="chat"
-              aria-selected="false" aria-controls="panel-chat" tabindex="-1">
-        <span class="tab-num" aria-hidden="true">05</span> Chat
-      </button>
-    </div>
-  </nav>
-
   <main id="main" class="page">
+
     <!-- Circuit -->
     <section class="panel" id="panel-circuit" role="tabpanel" aria-labelledby="tab-circuit" tabindex="0">
-      <div class="panel-head">
-        <p class="eyebrow">Live demo</p>
-        <h1>Send a message through an onion circuit</h1>
-        <p class="lede">
-          Alice encrypts her message for Bob, then wraps it in three authenticated layers —
-          one for each relay. Every relay can peel only its own layer.
-        </p>
-        <div class="fact-chips" aria-label="Cryptographic primitives in use">
-          <span class="chip">AES-256-GCM layers</span>
-          <span class="chip">RSA-3072 · OAEP-SHA256</span>
-          <span class="chip">Independent end-to-end encryption</span>
-          <span class="chip">Replay cache</span>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive circuit</p>
+          <h1>One message.<br>Three layers.</h1>
+          <p class="lede">Follow a private message from Alice to Bob through three relays. Each relay peels exactly one layer and learns only its neighbours.</p>
+          <ul class="fact-chips" aria-label="Cryptography in use">
+            <li class="chip"><svg class="icon"><use href="#i-lock"/></svg>AES-256-GCM</li>
+            <li class="chip"><svg class="icon"><use href="#i-key"/></svg>RSA-3072 · OAEP</li>
+            <li class="chip"><svg class="icon"><use href="#i-shield"/></svg>End-to-end encrypted</li>
+            <li class="chip"><svg class="icon"><use href="#i-layers"/></svg>18 KB fixed cells</li>
+          </ul>
         </div>
-      </div>
+        <img class="hero-art" src="/static/img/circuit.webp" alt="" width="1600" height="900">
+      </header>
 
       <div class="circuit-layout">
         <article class="card composer-card" id="composer-card">
@@ -83,81 +101,67 @@
             <h2 class="card-title">Compose as Alice</h2>
             <span class="badge" id="composer-badge">ready</span>
           </div>
-          <p class="card-sub">
-            This text is encrypted once for Bob and separately wrapped for each relay.
-            It is never sent to a relay in plaintext.
-          </p>
+          <div class="persona">
+            <span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+            <span><strong>Alice</strong><span class="persona-sub">Sender (you)</span></span>
+          </div>
           <form id="send-form" novalidate>
             <label class="sr-only" for="message-input">Message for Bob</label>
             <textarea id="message-input" name="message" rows="5" maxlength="{{ max_message_chars }}"
-                      placeholder="Hello Bob! This is an OnionChat test." required></textarea>
+                      placeholder="Hello Bob. Meet me at the library at 4." required></textarea>
             <div class="composer-meta">
               <div class="examples" aria-label="Example messages">
+                <span class="examples-label">Presets</span>
                 <button type="button" class="example" data-message="Hello Bob! This is an OnionChat test.">Hello Bob</button>
                 <button type="button" class="example" data-message="Meet me at the usual place at 7pm. Bring the blue notebook.">Meeting plan</button>
                 <button type="button" class="example" data-message="The package has arrived. Do not reply to this message.">No reply</button>
               </div>
               <span class="counter" id="char-count">0 / {{ max_message_chars }}</span>
             </div>
-            <p class="field-hint" id="send-feedback" role="status" aria-live="polite">
-              Bob is <span class="mono">{{ receiver_id }}</span>. Relay path: Relay A → Relay B → Relay C.
-            </p>
             <button type="submit" class="btn primary block" id="send-button">
               <span class="btn-label">Seal &amp; send onion</span>
               <span class="btn-spinner" aria-hidden="true"></span>
             </button>
+            <p class="field-hint" id="send-feedback" role="status" aria-live="polite">
+              Encrypted for Bob, then wrapped for Relay C, B and A.
+            </p>
           </form>
-          <div class="envelope-note">
-            <span class="lock" aria-hidden="true">&#9679;</span>
-            <span>Each relay decrypts one layer with its own private key. Relays never receive Bob's key.</span>
-          </div>
         </article>
 
         <article class="card circuit-card" id="circuit-card">
           <div class="card-head">
-            <h2 class="card-title">The circuit</h2>
+            <div>
+              <h2 class="card-title">Message journey</h2>
+              <p class="card-sub">The path your message takes through the circuit.</p>
+            </div>
             <span class="badge" id="circuit-badge">idle</span>
           </div>
+
           <div class="circuit" id="circuit" aria-label="Onion routing circuit from Alice through three relays to Bob">
             <div class="hop" data-service="alice" id="hop-alice">
-              <div class="hop-top">
-                <span class="hop-icon alice" aria-hidden="true">A</span>
-                <div class="hop-name-wrap">
-                  <span class="hop-name">Alice</span>
-                  <span class="hop-role">sender</span>
-                </div>
-              </div>
+              <span class="hop-icon alice" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+              <span class="hop-name">Alice</span>
+              <span class="hop-role">sender</span>
               <p class="hop-state" data-state>builds the onion</p>
               <p class="hop-sees" data-sees>knows the full route</p>
             </div>
-
             <div class="wire" data-wire="0" aria-hidden="true"><span class="wire-dot"></span></div>
-
             {% for relay in relays %}
             <div class="hop" data-service="{{ relay.id }}" id="hop-{{ relay.id }}">
-              <div class="hop-top">
-                <span class="hop-icon relay-{{ loop.index }}" aria-hidden="true">{{ loop.index }}</span>
-                <div class="hop-name-wrap">
-                  <span class="hop-name">{{ relay.label }}</span>
-                  <span class="hop-role">{{ relay.role }} relay</span>
-                </div>
-              </div>
+              <span class="hop-icon relay-{{ loop.index }}" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+              <span class="hop-name">{{ relay.label }}</span>
+              <span class="hop-role role-{{ loop.index }}">{{ relay.role }}</span>
               <p class="hop-state" data-state>idle</p>
               <p class="hop-sees" data-sees>waiting for a packet</p>
             </div>
             <div class="wire" data-wire="{{ loop.index }}" aria-hidden="true"><span class="wire-dot"></span></div>
             {% endfor %}
-
             <div class="hop" data-service="{{ receiver_id }}" id="hop-bob">
-              <div class="hop-top">
-                <span class="hop-icon bob" aria-hidden="true">B</span>
-                <div class="hop-name-wrap">
-                  <span class="hop-name">Bob</span>
-                  <span class="hop-role">receiver</span>
-                </div>
-              </div>
+              <span class="hop-icon bob" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+              <span class="hop-name">Bob</span>
+              <span class="hop-role">recipient</span>
               <p class="hop-state" data-state>waits for delivery</p>
-              <p class="hop-sees" data-sees>owns the E2E key</p>
+              <p class="hop-sees" data-sees>holds the E2E key</p>
             </div>
           </div>
 
@@ -165,12 +169,18 @@
             <span id="circuit-summary">Send a message to animate the circuit.</span>
           </div>
 
+          <ol class="steps">
+            <li><strong>Seal the message.</strong> Encrypt it for Bob, then wrap it for Relay C, B and A.</li>
+            <li><strong>Route through the relays.</strong> Each relay removes one layer and forwards the rest.</li>
+            <li><strong>Deliver to Bob.</strong> Relay C hands over ciphertext that only Bob can open.</li>
+          </ol>
+
           <div class="split">
             <div class="subcard">
               <h3 class="subcard-title">
-                Onion cross-section
-                <span class="info" tabindex="0" role="note" data-tip="Each relay removes one layer, so the packet becomes smaller at every hop."
-                      aria-label="Each relay removes one layer, so the packet becomes smaller at every hop.">i</span>
+                <svg class="icon"><use href="#i-bars"/></svg> Packet size on each link
+                <span class="info" tabindex="0" role="note" data-tip="Every packet is padded to the same fixed-size cell, so its size reveals neither the hop nor the message length."
+                      aria-label="Every packet is padded to the same fixed-size cell, so its size reveals neither the hop nor the message length.">i</span>
               </h3>
               <div class="layers-chart" id="layers-chart">
                 <p class="empty small">Sizes appear after the first send.</p>
@@ -179,19 +189,16 @@
             </div>
             <div class="subcard">
               <h3 class="subcard-title">
-                End-to-end encryption
-                <span class="info" tabindex="0" role="note" data-tip="The message is encrypted for Bob before the onion layers are added. Relays only handle ciphertext for Bob."
-                      aria-label="The message is encrypted for Bob before the onion layers are added. Relays only handle ciphertext for Bob.">i</span>
+                <svg class="icon"><use href="#i-shield"/></svg> End-to-end protection
+                <span class="info" tabindex="0" role="note" data-tip="The message is encrypted for Bob before the onion layers are added. Relays only ever handle ciphertext."
+                      aria-label="The message is encrypted for Bob before the onion layers are added. Relays only ever handle ciphertext.">i</span>
               </h3>
               <div class="e2e-graphic" aria-hidden="true">
                 <span class="e2e-endpoint">Alice</span>
                 <span class="e2e-link"><span class="e2e-dot"></span></span>
                 <span class="e2e-endpoint">Bob</span>
               </div>
-              <p class="micro">
-                A separate AES-256-GCM key protects the message itself. Its key is wrapped only for
-                Bob, so compromising a relay does not reveal the plaintext.
-              </p>
+              <p class="micro">Only Bob can read the message. Relays forward it but never hold the key that opens it.</p>
             </div>
           </div>
         </article>
@@ -199,64 +206,97 @@
 
       <article class="card inspector-card" id="hop-inspector">
         <div class="card-head">
-          <h2 class="card-title">What each hop can see</h2>
+          <div>
+            <h2 class="card-title">What each hop can see</h2>
+            <p class="card-sub">Built from the real relay events. Notice how little each hop learns.</p>
+          </div>
           <span class="badge" id="inspector-badge">no packet yet</span>
         </div>
-        <p class="card-sub">
-          The trace below is generated from the actual relay and receiver processing events.
-          Notice how little each hop learns.
-        </p>
         <div class="inspector" id="inspector">
           <div class="inspector-placeholder">
-            <div class="empty-illustration" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <p>Send a message, then inspect exactly what Alice, each relay, and Bob observed.</p>
-            <p class="micro">No plaintext, private keys, or raw packet bytes are ever rendered.</p>
+            <svg class="icon big"><use href="#i-eye"/></svg>
+            <p>Send a message, then compare what Alice, each relay and Bob observed.</p>
+            <p class="micro">No plaintext, private keys or raw packet bytes are ever shown.</p>
           </div>
         </div>
       </article>
 
       <article class="card inbox-card" id="inbox-card">
         <div class="card-head">
-          <h2 class="card-title">Bob's inbox</h2>
+          <div>
+            <h2 class="card-title">Bob's inbox</h2>
+            <p class="card-sub">Messages Bob decrypted after the circuit completed.</p>
+          </div>
           <div class="card-head-actions">
             <span class="badge" id="inbox-count">0 messages</span>
-            <button type="button" class="btn ghost small" id="inbox-refresh">Refresh</button>
+            <button type="button" class="btn ghost small" id="inbox-refresh"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
           </div>
         </div>
         <div class="inbox" id="inbox-list" aria-live="polite">
-          <p class="empty">No messages delivered yet. Send one as Alice.</p>
+          <p class="empty">No messages yet. Send one as Alice.</p>
         </div>
       </article>
     </section>
 
-    <!-- Security Lab -->
+    <!-- Security lab -->
     <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab" tabindex="0" hidden>
-      <div class="panel-head">
-        <p class="eyebrow">Security lab</p>
-        <h1>Try to break the protocol</h1>
-        <p class="lede">
-          Each experiment sends a deliberately malformed or hostile packet through the real services.
-          The verdict comes from the HTTP response and the relay trace — not from a simulation of a check.
-        </p>
-      </div>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Controlled security tests</p>
+          <h1>Put the protocol<br>to the test.</h1>
+          <p class="lede">Send hostile and malformed packets through the real relays. Every verdict comes from the actual HTTP response, not a simulation.</p>
+        </div>
+        <img class="hero-art" src="/static/img/lab.webp" alt="" width="1600" height="900">
+      </header>
+
+      {% set attack_meta = {
+        "tamper": ("Ciphertext tampering", "Flip one encrypted byte in transit.", "i-lock"),
+        "replay": ("Packet replay", "Send the exact same packet twice.", "i-replay"),
+        "wrong_key": ("Wrong relay", "Send a layer meant for another relay.", "i-route"),
+        "wrong_layer": ("Invalid instruction", "Give the entry relay an exit instruction.", "i-file"),
+        "unknown_next_hop": ("Untrusted next hop", "Hide a URL in the next-hop field (SSRF).", "i-link-off"),
+        "unknown_receiver": ("Unknown receiver", "Route to a receiver that does not exist.", "i-target"),
+        "oversized": ("Oversized packet", "Exceed the allowed request size.", "i-stack"),
+      } %}
 
       <div class="lab-layout">
-        <div class="attack-grid" id="attack-grid">
-          {% for attack in attacks %}
-          <button type="button" class="attack-card" data-attack="{{ attack.id }}">
-            <span class="attack-card-top">
-              <span class="attack-title">{{ attack.title }}</span>
-              <span class="attack-code">HTTP {{ attack.expected }}</span>
-            </span>
-            <span class="attack-desc">{{ attack.explanation }}</span>
-            <span class="attack-run">Run experiment <span aria-hidden="true">→</span></span>
-          </button>
-          {% endfor %}
-        </div>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Security experiments</h2>
+              <p class="card-sub">Each test sends one crafted packet and checks the expected defensive response.</p>
+            </div>
+          </div>
+          <div class="attack-grid" id="attack-grid">
+            {% for attack in attacks %}
+            {% set meta = attack_meta.get(attack.id, (attack.title, attack.explanation, "i-shield")) %}
+            <button type="button" class="attack-card" data-attack="{{ attack.id }}" data-attack-title="{{ meta[0] }}" title="{{ attack.title }}">
+              <span class="attack-icon" aria-hidden="true"><svg class="icon"><use href="#{{ meta[2] }}"/></svg></span>
+              <span class="attack-title">{{ meta[0] }}</span>
+              <span class="attack-desc">{{ meta[1] }}</span>
+              <span class="attack-foot">
+                <span class="attack-code">Expected: HTTP {{ attack.expected }}</span>
+                <span class="attack-run">Run test</span>
+              </span>
+            </button>
+            {% endfor %}
+          </div>
+        </article>
 
         <aside class="lab-side">
+          <article class="card log-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Session results</h2>
+                <p class="card-sub">A rejection means the protection worked.</p>
+              </div>
+              <span class="badge" id="attack-log-count">0</span>
+            </div>
+            <div class="attack-log" id="attack-log">
+              <p class="empty small" id="attack-log-empty">No tests run yet. Pick one on the left.</p>
+            </div>
+          </article>
+
           <article class="card result-card" id="attack-result" hidden>
             <div class="verdict" id="attack-verdict">
               <span class="verdict-label" id="attack-verdict-label">Result</span>
@@ -265,7 +305,7 @@
             <h2 class="result-title" id="attack-title">Attack title</h2>
             <p class="result-text" id="attack-explanation"></p>
             <dl class="result-meta">
-              <div><dt>Actual response</dt><dd id="attack-actual">—</dd></div>
+              <div><dt>Response</dt><dd id="attack-actual">—</dd></div>
               <div><dt>Expected</dt><dd id="attack-expected">—</dd></div>
               <div><dt>Outcome</dt><dd id="attack-outcome">—</dd></div>
             </dl>
@@ -273,44 +313,56 @@
             <ol class="mini-trace" id="attack-trace"></ol>
             <p class="micro" id="attack-trace-note" hidden></p>
           </article>
-
-          <article class="card log-card">
-            <div class="card-head">
-              <h2 class="card-title">Experiments this session</h2>
-              <span class="badge" id="attack-log-count">0</span>
-            </div>
-            <div class="attack-log" id="attack-log">
-              <p class="empty small" id="attack-log-empty">No experiments run yet.</p>
-            </div>
-          </article>
         </aside>
       </div>
 
       <article class="card" id="traffic-card">
         <div class="card-head">
-          <h2 class="card-title">
-            Traffic analysis: can a network observer link Alice to Bob?
-            <span class="info" tabindex="0" role="note"
-                  data-tip="A global passive observer watches every link. It cannot decrypt anything, but it sees packet sizes and timing."
-                  aria-label="A global passive observer watches every link. It cannot decrypt anything, but it sees packet sizes and timing.">i</span>
-          </h2>
+          <div>
+            <h2 class="card-title">
+              Can an observer link sender to receiver?
+              <span class="info" tabindex="0" role="note"
+                    data-tip="A global passive observer watches every link. It cannot decrypt anything, but it sees packet sizes and timing."
+                    aria-label="A global passive observer watches every link. It cannot decrypt anything, but it sees packet sizes and timing.">i</span>
+            </h2>
+            <p class="card-sub">Six simulated users send one message each while an observer records every packet's size and time.</p>
+          </div>
           <span class="badge">adversary simulation</span>
         </div>
-        <p class="card-sub">
-          Several users send one message each through the real relays while a simulated observer records
-          the size and time of every packet. Two attacks then try to match each message reaching Bob to its
-          sender: <strong>by size</strong> (big in, big out) and <strong>by timing</strong> (first in, first out).
-          The experiment runs three times: with no defences, with fixed-size cells (padding), and with cells plus
-          random mixing delays at each relay.
-        </p>
+
+        <div class="traffic-explain">
+          <div class="traffic-idea">
+            <span class="avatar indigo" aria-hidden="true"><svg class="icon"><use href="#i-bars"/></svg></span>
+            <div>
+              <h3>Size attack</h3>
+              <p>Big packet in, big packet out. Fixed-size cells take that signal away.</p>
+            </div>
+            <div class="mini-bars" aria-hidden="true">
+              <span class="row"><i class="h3"></i><i class="h1"></i><i class="h5"></i><i class="h2"></i><i class="h4"></i><i class="h1"></i><i class="h3"></i><i class="h5"></i></span>
+              <span class="row even"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="traffic-idea">
+            <span class="avatar violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+            <div>
+              <h3>Timing attack</h3>
+              <p>First in, first out. Random mixing delays shuffle the order.</p>
+            </div>
+            <div class="mini-ticks" aria-hidden="true">
+              <span class="row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="row mixed"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+
         <div class="traffic-controls">
-          <label for="traffic-mix">Mixing delay per relay</label>
+          <label for="traffic-mix">Mixing delay</label>
           <select id="traffic-mix" class="select">
             <option value="100">up to 100 ms</option>
             <option value="250" selected>up to 250 ms</option>
             <option value="500">up to 500 ms</option>
           </select>
-          <button type="button" class="btn primary" id="traffic-run">Run experiment</button>
+          <button type="button" class="btn primary" id="traffic-run"><svg class="icon"><use href="#i-play"/></svg>Run analysis</button>
           <span class="micro" id="traffic-status" role="status" aria-live="polite"></span>
         </div>
         <div id="traffic-result" hidden>
@@ -322,7 +374,7 @@
                   <th scope="col">Size attack linked</th>
                   <th scope="col">Timing attack linked</th>
                   <th scope="col">Average latency</th>
-                  <th scope="col">Bytes per message (4 links)</th>
+                  <th scope="col">Bytes per message</th>
                   <th scope="col">Packet size on each link</th>
                 </tr>
               </thead>
@@ -334,35 +386,44 @@
       </article>
     </section>
 
-    <!-- Learn -->
+    <!-- How it works -->
     <section class="panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" tabindex="0" hidden>
-      <div class="panel-head">
-        <p class="eyebrow">How it works</p>
-        <h1>Peel the onion, one trusted hop at a time</h1>
-        <p class="lede">
-          Onion routing separates <em>who you are</em> from <em>what you say</em>. Each relay learns only
-          the previous and next hop, never the whole path or the message.
-        </p>
-      </div>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">The anatomy of privacy</p>
+          <h1>A little less information at every hop.</h1>
+          <p class="lede">Onion routing separates <em>who you are</em> from <em>what you say</em>. Explore the layers that keep the sender, the route and the message apart.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-goto="circuit"><svg class="icon"><use href="#i-play"/></svg>Run the demo circuit</button>
+            <a class="btn ghost" href="#learn-explore"><svg class="icon"><use href="#i-book"/></svg>Explore the layers</a>
+          </div>
+        </div>
+        <img class="hero-art" src="/static/img/learn.webp" alt="" width="1600" height="900">
+      </header>
 
-      <div class="learn-grid">
+      <div class="learn-grid" id="learn-explore">
         <article class="card onion-card">
           <div class="card-head">
-            <h2 class="card-title">The packet Alice builds</h2>
-            <span class="badge">inside-out</span>
+            <div>
+              <h2 class="card-title">Explore the onion</h2>
+              <p class="card-sub">Pick a layer to see what that hop can and cannot learn.</p>
+            </div>
           </div>
-          <div class="onion-stack" id="onion-stack">
-            <div class="onion-shell shell-a" data-layer="a" tabindex="0" role="button"
-                 aria-label="Relay A layer">
+          <div class="onion-explorer" id="onion-stack">
+            <div class="segmented" role="group" aria-label="Choose a layer">
+              <button type="button" class="layer-tab" data-layer="a">Entry</button>
+              <button type="button" class="layer-tab" data-layer="b">Middle</button>
+              <button type="button" class="layer-tab" data-layer="c">Exit</button>
+              <button type="button" class="layer-tab" data-layer="core">Message</button>
+            </div>
+            <div class="onion-shell shell-a" data-layer="a" tabindex="0" role="button" aria-label="Relay A layer">
               <span class="shell-label">Relay A layer</span>
-              <div class="onion-shell shell-b" data-layer="b" tabindex="0" role="button"
-                   aria-label="Relay B layer">
+              <div class="onion-shell shell-b" data-layer="b" tabindex="0" role="button" aria-label="Relay B layer">
                 <span class="shell-label">Relay B layer</span>
-                <div class="onion-shell shell-c" data-layer="c" tabindex="0" role="button"
-                     aria-label="Relay C layer">
+                <div class="onion-shell shell-c" data-layer="c" tabindex="0" role="button" aria-label="Relay C layer">
                   <span class="shell-label">Relay C layer</span>
-                  <div class="onion-core">
-                    <span class="core-lock" aria-hidden="true">&#9679;</span>
+                  <div class="onion-shell onion-core" data-layer="core" tabindex="0" role="button" aria-label="Message for Bob">
+                    <svg class="icon"><use href="#i-mail"/></svg>
                     <span>E2E ciphertext for Bob</span>
                   </div>
                 </div>
@@ -376,144 +437,132 @@
 
         <article class="card">
           <div class="card-head">
-            <h2 class="card-title">Cryptographic building blocks</h2>
-            <span class="badge">PyCryptodome</span>
+            <div>
+              <h2 class="card-title">Cryptographic building blocks</h2>
+              <p class="card-sub">Standard primitives from PyCryptodome and the Web Crypto API.</p>
+            </div>
           </div>
           <dl class="crypto-list">
             <div>
-              <dt>AES-256-GCM <span class="chip tiny">AEAD</span></dt>
-              <dd>Every onion layer and the end-to-end message use 256-bit keys with a 96-bit nonce and a 128-bit authentication tag. A modified byte fails authentication.</dd>
+              <dt><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>AES-256-GCM · authenticated encryption</dt>
+              <dd>Encrypts every layer and the message. A 128-bit tag means a single changed byte is detected.</dd>
             </div>
             <div>
-              <dt>RSA-3072 · OAEP-SHA-256 <span class="chip tiny">key transport</span></dt>
-              <dd>Each one-time AES session key is wrapped with the recipient's public key. Only the holder of the matching private key can unwrap it.</dd>
+              <dt><span class="avatar indigo" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>RSA-3072 · OAEP key wrapping</dt>
+              <dd>Each fresh AES key is wrapped with the recipient's public key, so only that hop can unwrap it.</dd>
             </div>
             <div>
-              <dt>Domain separation <span class="chip tiny">AAD</span></dt>
-              <dd>Associated data binds each ciphertext to its protocol version, domain (<span class="mono">onion</span> or <span class="mono">e2e</span>), and recipient key ID.</dd>
+              <dt><span class="avatar violet" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>Domain separation · bound ciphertexts</dt>
+              <dd>Associated data ties each ciphertext to its purpose (<span class="mono">onion</span> or <span class="mono">e2e</span>), version and key ID.</dd>
             </div>
             <div>
-              <dt>Replay defence <span class="chip tiny">stateful</span></dt>
-              <dd>Each relay stores a SHA-256 digest of accepted packets for {{ replay_ttl_seconds }} seconds. A duplicate is rejected with HTTP 409.</dd>
+              <dt><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>Replay defence · duplicate rejection</dt>
+              <dd>Relays remember a hash of every accepted packet for {{ replay_ttl_seconds }} seconds and reject repeats with HTTP 409.</dd>
             </div>
             <div>
-              <dt>Trusted next hops <span class="chip tiny">allowlist</span></dt>
-              <dd>Decrypted instructions contain logical IDs only. A local registry maps them to endpoints, so packet data cannot trigger an SSRF request.</dd>
+              <dt><span class="avatar indigo" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>Trusted next hops · registry only</dt>
+              <dd>Packets name hops by ID. A local registry turns IDs into addresses, so a packet can never redirect a relay.</dd>
             </div>
           </dl>
         </article>
       </div>
 
-      <div class="learn-grid">
-        <article class="card">
-          <div class="card-head">
-            <h2 class="card-title">Who learns what</h2>
-            <span class="badge">metadata view</span>
-          </div>
-          <div class="table-wrap">
-            <table class="table privacy-table">
-              <thead>
-                <tr>
-                  <th scope="col">Participant</th>
-                  <th scope="col">Can see</th>
-                  <th scope="col">Cannot see</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Alice</th>
-                  <td>The route and the message (she created them)</td>
-                  <td>Whether Bob has read the message</td>
-                </tr>
-                <tr>
-                  <th scope="row">Relay A</th>
-                  <td>Alice as predecessor, Relay B as successor, packet size</td>
-                  <td>Relay C, Bob, the message, the rest of the route</td>
-                </tr>
-                <tr>
-                  <th scope="row">Relay B</th>
-                  <td>Relay A as predecessor, Relay C as successor</td>
-                  <td>Alice, Bob, the message</td>
-                </tr>
-                <tr>
-                  <th scope="row">Relay C</th>
-                  <td>Relay B as predecessor, Bob as receiver</td>
-                  <td>Alice, the message, earlier hops beyond Relay B</td>
-                </tr>
-                <tr>
-                  <th scope="row">Bob</th>
-                  <td>The message after E2E decryption</td>
-                  <td>A cryptographically authenticated sender identity</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h2 class="card-title">Design trade-offs</h2>
-            <span class="badge">honest limits</span>
-          </div>
-          <ul class="tradeoffs">
-            <li><strong>Three fixed relays.</strong> The demo uses a static path for clarity; a real network needs path selection, diversity, and churn handling.</li>
-            <li><strong>Timing and size leakage.</strong> Without defences, packets shrink at each hop and match in size and order at both ends. OnionChat pads every packet to one fixed-size cell and can add random mixing delays; the Security Lab measures what each defence costs. There is still no cover traffic, so a long-term observer of a quiet network can correlate activity.</li>
-            <li><strong>No sender authentication.</strong> Bob knows the message is authentic as ciphertext, but not who sent it. A signature or anonymous credential layer would be needed.</li>
-            <li><strong>Endpoint trust.</strong> Compromising Alice or Bob exposes plaintext. Onion routing protects the path in between, not the endpoints.</li>
-            <li><strong>Single-process hosting.</strong> The hosted demo runs all services in one process for free deployment; the request/relay code paths still use real HTTP semantics.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- Keys & Logs -->
-    <section class="panel" id="panel-keys" role="tabpanel" aria-labelledby="tab-keys" tabindex="0" hidden>
-      <div class="panel-head">
-        <p class="eyebrow">Observability</p>
-        <h1>Keys, service state, and logs</h1>
-        <p class="lede">
-          Public metadata only. Private keys never leave the server and are never exposed by the API.
-        </p>
-      </div>
-
       <article class="card">
         <div class="card-head">
-          <h2 class="card-title">Service status</h2>
-          <button type="button" class="btn ghost small" id="services-refresh">Refresh</button>
+          <div>
+            <h2 class="card-title">Who learns what?</h2>
+            <p class="card-sub">What each participant can and cannot see in the three-relay circuit.</p>
+          </div>
         </div>
         <div class="table-wrap">
-          <table class="table">
+          <table class="table privacy-table">
             <thead>
-              <tr>
-                <th scope="col">Service</th>
-                <th scope="col">Role</th>
-                <th scope="col">Status</th>
-                <th scope="col">Received</th>
-                <th scope="col">Forwarded</th>
-                <th scope="col">Delivered</th>
-                <th scope="col">Rejected / failed</th>
-                <th scope="col">Replays</th>
-              </tr>
+              <tr><th scope="col">Participant</th><th scope="col">Can see</th><th scope="col">Cannot see</th></tr>
             </thead>
-            <tbody id="services-body">
-              <tr><td colspan="8" class="empty small">Loading service state…</td></tr>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="who"><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>Alice</span></th>
+                <td>The message and the full route (she built them)</td>
+                <td>Anything inside the relays; whether Bob has read it</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="who"><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>Relay A · entry</span></th>
+                <td>That the packet came from Alice; the next hop is Relay B</td>
+                <td>Relay C, Bob, the message</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="who"><span class="avatar indigo" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>Relay B · middle</span></th>
+                <td>Only Relay A before it and Relay C after it</td>
+                <td>Alice, Bob, the message</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="who"><span class="avatar violet" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>Relay C · exit</span></th>
+                <td>Relay B before it; that the receiver is Bob</td>
+                <td>Alice, the message (still encrypted for Bob)</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="who"><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>Bob</span></th>
+                <td>The decrypted message</td>
+                <td>Alice's network address; a verified sender identity</td>
+              </tr>
             </tbody>
           </table>
         </div>
+        <p class="micro table-note">With fixed-size cells, no hop can tell the message length from the packet size either.</p>
       </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Design boundaries</h2>
+            <p class="card-sub">An educational project. These limits are deliberate and documented.</p>
+          </div>
+        </div>
+        <ul class="tradeoffs">
+          <li><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span><div><strong>Fixed three-relay path.</strong> A static Entry → Middle → Exit route keeps the idea easy to follow. Real networks pick paths from thousands of relays.</div></li>
+          <li><span class="avatar violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span><div><strong>Timing still leaks.</strong> Padding hides sizes and mixing shuffles order, but without cover traffic a patient observer of a quiet network can still correlate activity.</div></li>
+          <li><span class="avatar indigo" aria-hidden="true"><svg class="icon"><use href="#i-laptop"/></svg></span><div><strong>Endpoints must be trusted.</strong> If Alice's or Bob's device is compromised, the message is exposed regardless of the circuit.</div></li>
+          <li><span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span><div><strong>No sender authentication.</strong> Bob knows the message was not altered, not who wrote it. Chat names are self-chosen.</div></li>
+        </ul>
+        <button type="button" class="btn primary" data-goto="circuit">Try the circuit <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </article>
+    </section>
+
+    <!-- Keys & logs -->
+    <section class="panel" id="panel-keys" role="tabpanel" aria-labelledby="tab-keys" tabindex="0" hidden>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Observability</p>
+          <h1>Trust you can inspect.</h1>
+          <p class="lede">Public fingerprints, relay health, key lifecycles and the events behind every delivery. Private keys never leave the server.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#lifecycle-card"><svg class="icon"><use href="#i-key"/></svg>Manage keys</a>
+            <button type="button" class="btn ghost" data-goto="circuit"><svg class="icon"><use href="#i-play"/></svg>Send a test message</button>
+          </div>
+        </div>
+        <img class="hero-art" src="/static/img/keys.webp" alt="" width="1600" height="900">
+      </header>
+
+      <div class="section-head">
+        <h2 class="section-title">Services</h2>
+        <button type="button" class="btn ghost small" id="services-refresh"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+      </div>
+      <div class="service-grid" id="services-body" aria-live="polite">
+        <p class="empty small">Loading service state…</p>
+      </div>
 
       <article class="card" id="keys-card">
         <div class="card-head">
-          <h2 class="card-title">
-            Key material
-            <span class="info" tabindex="0" role="note" data-tip="Only public fingerprints, key identifiers and file permissions are shown."
-                  aria-label="Only public fingerprints, key identifiers and file permissions are shown.">i</span>
-          </h2>
+          <div>
+            <h2 class="card-title">
+              Public key directory
+              <span class="info" tabindex="0" role="note" data-tip="Only public fingerprints, key IDs and file permissions are shown."
+                    aria-label="Only public fingerprints, key IDs and file permissions are shown.">i</span>
+            </h2>
+            <p class="card-sub" id="keys-note">Fingerprints only. Private key files are permission-checked on load.</p>
+          </div>
           <span class="badge">RSA-3072</span>
         </div>
-        <p class="card-sub" id="keys-note">
-          Fingerprints let you compare public keys without exposing them. Private key files are permission-checked on load.
-        </p>
         <div class="table-wrap">
           <table class="table">
             <thead>
@@ -522,8 +571,8 @@
                 <th scope="col">Role</th>
                 <th scope="col">Key ID</th>
                 <th scope="col">Algorithm</th>
-                <th scope="col">Public fingerprint (truncated SHA-256)</th>
-                <th scope="col">Private key mode</th>
+                <th scope="col">Fingerprint</th>
+                <th scope="col">Private key file</th>
               </tr>
             </thead>
             <tbody id="keys-body">
@@ -535,24 +584,21 @@
 
       <article class="card" id="lifecycle-card">
         <div class="card-head">
-          <h2 class="card-title">
-            Key lifecycle: rotate, revoke, test
-            <span class="info" tabindex="0" role="note"
-                  data-tip="Rotation replaces a key on a schedule. Revocation withdraws a key that may be compromised. Both are enforced by the real relays."
-                  aria-label="Rotation replaces a key on a schedule. Revocation withdraws a key that may be compromised. Both are enforced by the real relays.">i</span>
-          </h2>
+          <div>
+            <h2 class="card-title">
+              Key lifecycle
+              <span class="info" tabindex="0" role="note"
+                    data-tip="Rotation replaces a key on a schedule. Revocation withdraws a key that may be compromised. Both are enforced by the real relays."
+                    aria-label="Rotation replaces a key on a schedule. Revocation withdraws a key that may be compromised. Both are enforced by the real relays.">i</span>
+            </h2>
+            <p class="card-sub">
+              <strong>Rotate</strong> issues a new key; the old one stays <span class="pill rejected">retired</span> for the grace period, then <span class="pill">expired</span>.
+              <strong>Revoke</strong> makes a key <span class="pill failure">revoked</span> immediately.
+              <strong>Send test onion</strong> uses one exact key so you can watch each hop accept or reject it.
+            </p>
+          </div>
           <span class="badge" id="grace-badge">grace {{ key_grace_seconds }} s</span>
         </div>
-        <p class="card-sub">
-          <strong>Rotate</strong> gives a service a fresh key pair. The old key stays
-          <span class="pill rejected">retired</span> for a short grace period so packets already in flight
-          still arrive, then becomes <span class="pill">expired</span> and its private key is destroyed.
-          <strong>Revoke</strong> marks a key <span class="pill failure">revoked</span> at once, for example
-          when it may have been stolen. Revoking an <span class="pill success">active</span> key generates a
-          replacement automatically, so the circuit keeps working.
-          <strong>Send test onion</strong> builds a real packet that uses that exact key, so you can watch
-          each hop accept or reject it.
-        </p>
         <div id="lifecycle-list" class="lifecycle-list" aria-live="polite">
           <p class="empty small">Loading key rings…</p>
         </div>
@@ -561,7 +607,10 @@
 
       <article class="card">
         <div class="card-head">
-          <h2 class="card-title">Operational event log</h2>
+          <div>
+            <h2 class="card-title">Operational event log</h2>
+            <p class="card-sub">Outcomes and sanitised categories only. Never message text, keys or packet contents.</p>
+          </div>
           <div class="card-head-actions">
             <label class="sr-only" for="event-filter">Filter events by service</label>
             <select id="event-filter" class="select">
@@ -569,14 +618,12 @@
               <option value="relay-a">Relay A</option>
               <option value="relay-b">Relay B</option>
               <option value="relay-c">Relay C</option>
-              <option value="{{ receiver_id }}">Bob (receiver)</option>
+              <option value="{{ receiver_id }}">Bob</option>
+              <option value="mailbox">Chat mailbox</option>
             </select>
-            <button type="button" class="btn ghost small" id="events-refresh">Refresh</button>
+            <button type="button" class="btn ghost small" id="events-refresh"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
           </div>
         </div>
-        <p class="card-sub">
-          Events contain outcomes and sanitised categories — never message text, keys, or packet contents.
-        </p>
         <div class="table-wrap log-wrap">
           <table class="table log-table">
             <thead>
@@ -584,9 +631,9 @@
                 <th scope="col">Time</th>
                 <th scope="col">Service</th>
                 <th scope="col">Event</th>
-                <th scope="col">Status</th>
+                <th scope="col">Outcome</th>
                 <th scope="col">Duration</th>
-                <th scope="col">Error category</th>
+                <th scope="col">Category</th>
               </tr>
             </thead>
             <tbody id="event-body">
@@ -596,93 +643,121 @@
         </div>
       </article>
 
-      <article class="card danger-card">
-        <div class="card-head">
-          <h2 class="card-title">Reset the demo</h2>
-          <span class="badge danger">destructive</span>
-        </div>
-        <p class="card-sub">
-          Clears delivered messages, replay caches, and event logs for all four services. Keys are kept.
-        </p>
-        <div class="danger-actions">
-          <button type="button" class="btn danger" id="reset-button">Clear demo data</button>
+      <article class="danger-card">
+        <span class="danger-icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+        <div>
+          <h2 class="card-title">Reset demo data</h2>
+          <p class="card-sub">Clears delivered messages, replay caches and event logs. Keys are kept.</p>
           <p class="micro" id="reset-result" role="status" aria-live="polite"></p>
         </div>
+        <button type="button" class="btn danger" id="reset-button">Clear demo data</button>
       </article>
     </section>
+
     <!-- Chat -->
     <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" hidden>
-      <div class="panel-head">
-        <p class="eyebrow">Anonymous chat</p>
-        <h1>Chat through three relays</h1>
-        <p class="lede">
-          Your browser makes your keys, encrypts every message for the recipient, wraps it in three onion layers,
-          and pads it to one fixed-size cell. The server and relays only ever handle ciphertext.
-          To try it alone, open this page in a second tab as another user.
-        </p>
-      </div>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Private conversations</p>
+          <h1>A conversation.<br>A quieter footprint.</h1>
+          <p class="lede">Messages are encrypted in your browser, wrapped for three relays and padded to one fixed size. The server only ever carries ciphertext.</p>
+        </div>
+        <img class="hero-art" src="/static/img/chat.webp" alt="" width="1600" height="900">
+      </header>
 
-      <article class="card" id="chat-join">
-        <h2 class="card-title">Join the chat</h2>
-        <p class="card-sub">
-          Joining creates an RSA-3072 key pair inside this browser tab with the Web Crypto API. The private key
-          is non-extractable: it cannot be exported, not even by this page, and is never sent to the server.
-          Only your public key and display name go into the directory.
-        </p>
+      <article class="card join-card" id="chat-join">
+        <div class="join-copy">
+          <h2 class="card-title">Join the chat</h2>
+          <p class="card-sub">
+            Joining creates an RSA-3072 key pair inside this tab with the Web Crypto API. The private key is
+            non-extractable: it cannot be exported, not even by this page. Only your name and public key are published.
+          </p>
+        </div>
         <form id="chat-join-form" class="chat-join-form">
           <label for="chat-name">Display name</label>
-          <input id="chat-name" class="input" maxlength="24" autocomplete="off" placeholder="e.g. Alice" required>
-          <button type="submit" class="btn primary" id="chat-join-button">Generate keys &amp; join</button>
+          <div class="join-row">
+            <input id="chat-name" class="input" maxlength="24" autocomplete="off" placeholder="e.g. Alice" required>
+            <button type="submit" class="btn primary" id="chat-join-button"><svg class="icon"><use href="#i-key"/></svg>Generate keys &amp; join</button>
+          </div>
           <span class="micro" id="chat-join-status" role="status" aria-live="polite"></span>
         </form>
       </article>
 
-      <div class="chat-layout" id="chat-app" hidden>
-        <aside class="card chat-side">
-          <h2 class="card-title">You</h2>
-          <p class="chat-me" id="chat-me"></p>
-          <p class="micro" id="chat-me-key"></p>
-          <p class="micro"><span class="chat-dot" id="chat-live-dot"></span> <span id="chat-live">connecting…</span></p>
-          <h2 class="card-title chat-people-title">People</h2>
-          <ul class="chat-people" id="chat-people"></ul>
-          <button type="button" class="btn ghost small" id="chat-leave">Leave &amp; forget my keys</button>
-        </aside>
-
-        <section class="card chat-main" aria-live="polite">
-          <h2 class="card-title" id="chat-with">Pick someone to talk to</h2>
-          <ol class="chat-thread" id="chat-thread"></ol>
-          <form id="chat-form" class="chat-form">
-            <label class="sr-only" for="chat-input">Message</label>
-            <textarea id="chat-input" class="input" rows="2" maxlength="2000" placeholder="Write a message…" disabled></textarea>
-            <button type="submit" class="btn primary" id="chat-send" disabled>Encrypt &amp; send</button>
-          </form>
-          <div class="chat-proof" id="chat-proof" hidden>
-            <h3 class="subcard-title">What the network saw for your last message</h3>
-            <ol class="probe-steps" id="chat-proof-steps"></ol>
+      <div class="chat-app" id="chat-app" hidden>
+        <div class="identity-bar">
+          <span class="avatar mint big" id="chat-me-avatar" aria-hidden="true">?</span>
+          <div class="identity-name">
+            <p class="chat-me" id="chat-me"></p>
+            <p class="micro" id="chat-me-key"></p>
           </div>
-        </section>
+          <span class="identity-sep" aria-hidden="true"></span>
+          <p class="micro identity-keys"><svg class="icon"><use href="#i-key"/></svg>Keys generated in this tab</p>
+          <p class="micro identity-live"><span class="chat-dot" id="chat-live-dot"></span> <span id="chat-live">connecting…</span></p>
+          <button type="button" class="btn ghost small" id="chat-leave">Leave &amp; forget keys</button>
+        </div>
+
+        <div class="chat-layout">
+          <aside class="card chat-side">
+            <h2 class="card-title">People</h2>
+            <p class="card-sub">Others who joined this demo.</p>
+            <ul class="chat-people" id="chat-people"></ul>
+          </aside>
+
+          <section class="card chat-main" aria-live="polite">
+            <div class="chat-head">
+              <span class="avatar indigo" id="chat-with-avatar" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <h2 class="card-title" id="chat-with">Pick someone to talk to</h2>
+              <span class="e2e-tag"><svg class="icon"><use href="#i-lock"/></svg>End-to-end encrypted</span>
+            </div>
+            <div class="circuit-chips" id="chat-circuit" aria-label="Relays your messages use"></div>
+            <ol class="chat-thread" id="chat-thread"></ol>
+            <form id="chat-form" class="chat-form">
+              <label class="sr-only" for="chat-input">Message</label>
+              <textarea id="chat-input" class="input" rows="2" maxlength="2000" placeholder="Write an encrypted message…" disabled></textarea>
+              <button type="submit" class="btn primary" id="chat-send" disabled><svg class="icon"><use href="#i-arrow"/></svg>Send</button>
+            </form>
+            <p class="micro chat-note"><svg class="icon"><use href="#i-lock"/></svg>Encrypted locally before it leaves your browser.</p>
+            <div class="chat-proof" id="chat-proof" hidden>
+              <h3 class="subcard-title">What the network saw for your last message</h3>
+              <ol class="probe-steps" id="chat-proof-steps"></ol>
+            </div>
+          </section>
+        </div>
       </div>
+
+      <div class="info-cards">
+        <article class="card info-card">
+          <span class="avatar mint" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
+          <div>
+            <h3>Your browser holds your private key</h3>
+            <p>It is generated in this tab, stored as a non-extractable key, and used only here to decrypt your messages.</p>
+          </div>
+        </article>
+        <article class="card info-card">
+          <span class="avatar violet" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+          <div>
+            <h3>Three relay layers protect the route</h3>
+            <p>Each message is wrapped for the entry, middle and exit relay, and the mailbox stores it still encrypted.</p>
+          </div>
+        </article>
+      </div>
+      <details class="card faq">
+        <summary>Joining from another tab?</summary>
+        <p>Each tab creates its own key pair, so it appears as a separate person. Open a second tab or a private window to chat with yourself. Closing the tab forgets that identity.</p>
+      </details>
     </section>
   </main>
 
   <footer class="footer">
-    <p>
-      <strong>OnionChat</strong> · educational onion routing demo ·
-      FastAPI + PyCryptodome · no third-party scripts or trackers.
-    </p>
-    <p class="micro">
-      This is a teaching project, not a production anonymity network. See the design trade-offs in
-      <button type="button" class="link" data-goto="learn">How it works</button>.
-    </p>
+    <p><strong>OnionChat</strong> · Educational onion routing lab</p>
+    <p>Teaching demo · not a production anonymity network · <button type="button" class="link" data-goto="learn">design boundaries</button></p>
   </footer>
 
   <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-  <!-- Guided tour -->
   <div class="tour" id="tour" hidden>
     <div class="tour-backdrop" data-tour-close></div>
-    <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title"
-         aria-describedby="tour-text">
+    <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
       <div class="tour-top">
         <span class="tour-progress" id="tour-progress" aria-hidden="true"></span>
         <button type="button" class="btn ghost small" id="tour-skip" data-tour-close>Skip tour</button>
@@ -695,6 +770,5 @@
       </div>
     </div>
   </div>
-
 </body>
 </html>

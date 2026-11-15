@@ -48,6 +48,10 @@
     return new Date(milliseconds).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
+  function initial(name) {
+    return (name || "?").trim().charAt(0).toUpperCase() || "?";
+  }
+
   function userName(userId) {
     const user = state.directory && state.directory.users.find((entry) => entry.user_id === userId);
     return user ? user.name : "unknown user";
@@ -130,6 +134,7 @@
     $("#chat-join").hidden = true;
     $("#chat-app").hidden = false;
     $("#chat-me").textContent = me.name;
+    $("#chat-me-avatar").textContent = initial(me.name);
     $("#chat-me-key").textContent = "key id " + me.key_id;
     await refreshDirectory();
     await fetchInbox(); // messages that arrived while we were away
@@ -140,6 +145,25 @@
   async function refreshDirectory() {
     state.directory = await api("/api/chat/directory");
     renderPeople();
+    renderCircuit();
+  }
+
+  // The relays (and their current key ids) that the next message will use.
+  function renderCircuit() {
+    const box = $("#chat-circuit");
+    if (!box) return;
+    box.textContent = "";
+    box.appendChild(el("span", "circuit-label", "Circuit"));
+    const roles = ["Entry", "Middle", "Exit"];
+    state.directory.relays.forEach((relay, index) => {
+      const chip = el("span", "circuit-chip tone-" + (index + 1));
+      chip.appendChild(el("i"));
+      chip.appendChild(document.createTextNode(roles[index] + " · " + relay.id));
+      chip.title = "Current key " + relay.key_id;
+      box.appendChild(chip);
+    });
+    const ready = el("span", "circuit-ready", state.directory.cell_bytes ? "✓ " + state.directory.cell_bytes.toLocaleString() + " B cells" : "✓ ready");
+    box.appendChild(ready);
   }
 
   function renderPeople() {
@@ -154,8 +178,12 @@
       const button = el("button");
       button.type = "button";
       button.classList.toggle("is-active", user.user_id === state.peer);
-      const dot = el("span", "chat-dot" + (user.online ? " is-online" : ""));
-      button.append(dot, document.createTextNode(user.name));
+      const avatar = el("span", "avatar person", initial(user.name));
+      avatar.appendChild(el("span", "chat-dot" + (user.online ? " is-online" : "")));
+      const text = el("span", "person-text");
+      text.appendChild(el("span", "person-name", user.name));
+      text.appendChild(el("span", "person-state", user.online ? "Online" : "Away"));
+      button.append(avatar, text);
       if (state.unread[user.user_id]) button.appendChild(el("span", "chat-unread", "● " + state.unread[user.user_id]));
       button.addEventListener("click", () => openConversation(user.user_id));
       item.appendChild(button);
@@ -166,7 +194,8 @@
   function openConversation(userId) {
     state.peer = userId;
     state.unread[userId] = 0;
-    $("#chat-with").textContent = "Chat with " + userName(userId);
+    $("#chat-with").textContent = userName(userId);
+    $("#chat-with-avatar").textContent = initial(userName(userId));
     $("#chat-input").disabled = false;
     $("#chat-send").disabled = false;
     renderPeople();
@@ -181,8 +210,9 @@
       .filter((message) => message.with === state.peer)
       .sort((a, b) => a.at - b.at)
       .forEach((message) => {
-        const bubble = el("li", "chat-bubble" + (message.mine ? " is-mine" : ""), message.text);
-        bubble.appendChild(el("span", "micro", (message.mine ? "you · " : "") + timeLabel(message.at)));
+        const bubble = el("li", "chat-bubble" + (message.mine ? " is-mine" : ""));
+        bubble.appendChild(el("span", "bubble-text", message.text));
+        bubble.appendChild(el("span", "bubble-meta", timeLabel(message.at) + (message.mine ? " · ✓ delivered" : "")));
         thread.appendChild(bubble);
       });
     thread.scrollTop = thread.scrollHeight;

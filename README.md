@@ -8,7 +8,7 @@ encryption, one per relay. Every relay can peel only its own layer, so it
 learns the previous and next hop but never the message, and no single relay
 knows both who sent it and who receives it.
 
-**Live demo:** _add the Render URL here_
+**Live demo:** https://onionchat.onrender.com (free hosting: the first visit after 15 idle minutes takes about 50 seconds to wake up)
 
 ```
  Alice ──▶ Relay A ──▶ Relay B ──▶ Relay C ──▶ Bob

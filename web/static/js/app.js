@@ -221,40 +221,43 @@
     return node;
   }
 
+  function serviceStat(label, value) {
+    const box = el("div", "stat");
+    box.appendChild(el("span", "stat-label", label));
+    box.appendChild(el("span", "stat-value", formatInt(value)));
+    return box;
+  }
+
+  // One card per service: name, role, online state and its counters.
   function renderServices(services) {
-    const body = $("#services-body");
-    if (!body) return;
-    clear(body);
-    (services || []).forEach((service) => {
-      const row = el("tr");
-      const name = el("th", "", serviceLabel(service.service_id));
-      name.scope = "row";
-      row.appendChild(name);
-      row.appendChild(cell(roleLabel(service)));
+    const grid = $("#services-body");
+    if (!grid) return;
+    clear(grid);
+    (services || []).forEach((service, index) => {
+      const receiver = service.service_type === "receiver";
       const online = service.status !== "unavailable";
-      row.appendChild(cell(pillFor(online ? "online" : "offline")));
-      if (service.service_type === "receiver") {
-        row.appendChild(cell(formatInt(service.messages_received)));
-        row.appendChild(cell("—"));
-        row.appendChild(cell(formatInt(service.messages_received)));
-        row.appendChild(cell(formatInt(service.messages_failed)));
-        row.appendChild(cell("—"));
+      const card = el("article", "service-card tone-" + (receiver ? "bob" : index + 1));
+      const head = el("div", "service-head");
+      head.appendChild(el("h3", "service-name", serviceLabel(service.service_id)));
+      const state = el("span", "service-state" + (online ? " is-online" : ""), online ? "Online" : "Offline");
+      head.appendChild(state);
+      card.appendChild(head);
+      card.appendChild(el("span", "role-tag", roleLabel(service)));
+      const stats = el("div", "service-stats");
+      if (receiver) {
+        stats.appendChild(serviceStat("Received", service.messages_received));
+        stats.appendChild(serviceStat("Rejected", service.messages_failed));
       } else {
-        row.appendChild(cell(formatInt(service.packets_received)));
-        row.appendChild(cell(formatInt(service.packets_forwarded)));
-        row.appendChild(cell(formatInt(service.packets_delivered)));
-        row.appendChild(cell(formatInt(service.packets_failed)));
-        row.appendChild(cell(formatInt(service.replays_detected)));
+        stats.appendChild(serviceStat("Received", service.packets_received));
+        stats.appendChild(serviceStat(service.packets_delivered ? "Delivered" : "Forwarded",
+          service.packets_delivered || service.packets_forwarded));
+        stats.appendChild(serviceStat("Rejected", service.packets_failed));
+        stats.appendChild(serviceStat("Replays", service.replays_detected));
       }
-      body.appendChild(row);
+      card.appendChild(stats);
+      grid.appendChild(card);
     });
-    if (!body.children.length) {
-      const row = el("tr");
-      const data = cell("Service status unavailable.", "empty small");
-      data.colSpan = 8;
-      row.appendChild(data);
-      body.appendChild(row);
-    }
+    if (!grid.children.length) grid.appendChild(el("p", "empty small", "Service status unavailable."));
   }
 
   function renderKeys(keys) {
@@ -1055,9 +1058,10 @@
     explain.appendChild(lead);
     explain.appendChild(document.createTextNode(info.body));
     if (stack) {
-      $$(".onion-shell", stack).forEach((shell) => shell.classList.remove("is-active"));
-      const selected = $('[data-layer="' + key + '"]', stack);
-      if (selected) selected.classList.add("is-active");
+      // Highlight both the layer button and the matching shell.
+      $$("[data-layer]", stack).forEach((node) => {
+        node.classList.toggle("is-active", node.dataset.layer === key);
+      });
     }
   }
 
@@ -1065,9 +1069,10 @@
     const stack = $("#onion-stack");
     if (!stack) return;
     stack.addEventListener("click", (event) => {
-      const shell = event.target.closest(".onion-shell");
-      if (!shell) return;
-      showOnionLayer(shell.dataset.layer);
+      const layer = event.target.closest("[data-layer]");
+      if (!layer) return;
+      event.stopPropagation();
+      showOnionLayer(layer.dataset.layer);
     });
     stack.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -1448,6 +1453,13 @@
       title: "5 · Keys and logs, never plaintext",
       text:
         "Inspect public key fingerprints, service counters, and sanitised events. Rotate or revoke any key, then send a test onion to see the relays enforce it. Private keys stay on the server.",
+    },
+    {
+      tab: "chat",
+      target: "#chat-join",
+      title: "6 · Chat for real",
+      text:
+        "Join with any name. Your browser makes its own keys and encrypts every message itself. Open a second tab as someone else and talk through the three relays.",
     },
   ];
 
