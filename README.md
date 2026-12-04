@@ -206,7 +206,8 @@ regenerated automatically.
 | [Security evaluation](docs/security-evaluation.md) | Attack results, traffic analysis, key lifecycle, trade-offs |
 | [Benchmark results](docs/results/benchmarks.md) | Measured security vs. usability numbers |
 | [Testing guide](docs/testing-guide.md) | Step-by-step manual test checklist |
-| [Demo script](docs/demo-script.md) | Plan for the live presentation |
+| **[Technical report (PDF)](docs/OnionChat-Technical-Report.pdf)** | Full report: architecture, threat model, crypto choices, hurdles, security analysis |
+| **[Presentation (PPTX)](docs/OnionChat-Presentation.pptx)** · [PDF](docs/OnionChat-Presentation.pdf) | Slides with speaker notes |
 
 ## Limitations
 
@@ -227,6 +228,5 @@ regenerated automatically.
 
 | Name | Roll number | Contribution |
 |---|---|---|
-| _Member 1_ | | |
-| _Member 2_ | | |
-| _Member 3_ | | |
+| Azlan Ali Khan ([@slick-user](https://github.com/slick-user)) | 24I-2110 | Project structure and onion-routing core: AES-256-GCM + RSA-3072 OAEP envelopes, three onion layers plus the end-to-end layer, entry/middle/exit relays and receiver (FastAPI), trusted registry, replay cache, body limit, terminal client, SQLite storage, first web demo with the Security Lab, Docker/Render config, first docs and 62 tests |
+| Talha Ahmed ([@talhamalik94](https://github.com/talhamalik94)) | 24I-2066 | Key rotation and revocation, fixed-size cells and mixing delays, traffic-analysis adversary and benchmarks, two-way browser-encrypted chat (Web Crypto, mailbox, WebSocket), interface redesign, Render deployment, 38 more tests (100 total), technical report, slides, demo script and Q&A prep |

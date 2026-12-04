@@ -22,7 +22,7 @@ Evaluated components:
 
 Evidence sources:
 
-1. The pytest suite (`62 passed`), including unit, integration and web tests.
+1. The pytest suite (100 tests), including unit, integration, web and chat tests.
 2. The Security Lab, which sends hostile packets through the real relay code
    and reports the actual HTTP status and sanitised hop trace.
 3. Manual inspection of the web output for secret/plaintext exposure.
